@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll Dashboard - Professional</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom CSS for Professional Dashboard */
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #64748b;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            --info-color: #06b6d4;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-accent: #f1f5f9;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .dashboard-header {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            padding: 1rem 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .sync-status {
+            font-size: 14px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sync-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: var(--success-color);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .dashboard-nav {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0;
+            overflow-x: auto;
+        }
+
+        .nav-container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .nav-tab {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 24px;
+            border: none;
+            background: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            color: var(--primary-color);
+            background: var(--bg-accent);
+        }
+
+        .nav-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+            background: var(--bg-accent);
+        }
+
+        .dashboard-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .kpi-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .kpi-card {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .kpi-card.blue::before { background: var(--primary-color); }
+        .kpi-card.green::before { background: var(--success-color); }
+        .kpi-card.purple::before { background: #8b5cf6; }
+        .kpi-card.orange::before { background: var(--warning-color); }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .kpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .kpi-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .kpi-icon.blue { background: var(--primary-color); }
+        .kpi-icon.green { background: var(--success-color); }
+        .kpi-icon.purple { background: #8b5cf6; }
+        .kpi-icon.orange { background: var(--warning-color); }
+
+        .kpi-trend {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .trend.positive {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .trend.negative {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .kpi-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin: 0 0 4px 0;
+        }
+
+        .kpi-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .chart-section {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .btn-primary, .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-accent);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .data-table-container {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .table-header {
+            background: var(--bg-accent);
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .table {
+            margin: 0;
+            width: 100%;
+        }
+
+        .table th {
+            background: var(--bg-accent);
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+            padding: 16px;
+        }
+
+        .table td {
+            border: none;
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table tbody tr:hover {
+            background: var(--bg-accent);
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-error {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .loading-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .dashboard-content {
+                padding: 16px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+            
+            .kpi-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .kpi-value {
+                font-size: 24px;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div>
+                <h1 class="header-title">Payroll Dashboard</h1>
+                <div class="sync-status">
+                    <span class="sync-indicator"></span>
+                    <span>Last sync: <span id="last-sync-time">--</span></span>
+                </div>
+            </div>
+            <div class="header-controls">
+                <select id="period-selector" class="form-select form-select-sm me-2">
+                    <option value="current">Current Period</option>
+                    <option value="previous">Previous Period</option>
+                    <option value="ytd">Year to Date</option>
+                </select>
+                <button class="btn btn-primary btn-sm" onclick="exportDashboard()">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="dashboard-nav">
+        <div class="nav-container">
+            <button class="nav-tab active" data-tab="overview">
+                <i class="fas fa-chart-line"></i>
+                Overview
+            </button>
+            <button class="nav-tab" data-tab="headcount">
+                <i class="fas fa-users"></i>
+                Headcount
+            </button>
+            <button class="nav-tab" data-tab="reports">
+                <i class="fas fa-file-alt"></i>
+                Reports
+            </button>
+            <button class="nav-tab" data-tab="reconciliation">
+                <i class="fas fa-check-circle"></i>
+                Reconciliation
+            </button>
+            <button class="nav-tab" data-tab="variance">
+                <i class="fas fa-chart-bar"></i>
+                Variance
+            </button>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <main class="dashboard-content">
+        <!-- Overview Tab -->
+        <div id="overview-tab" class="tab-content fade-in">
+            <!-- KPI Cards -->
+            <div class="kpi-cards">
+                <div class="kpi-card blue">
+                    <div class="kpi-header">
+                        <div class="kpi-icon blue">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="kpi-trend trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span id="employee-change">2.3%</span>
+                        </div>
+                    </div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-title">Total Employees Processed</h3>
+                        <div class="kpi-value" id="total-employees">1,247</div>
+                    </div>
+                </div>
+
+                <div class="kpi-card green">
+                    <div class="kpi-header">
+                        <div class="kpi-icon green">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="kpi-trend trend negative">
+                            <i class="fas fa-arrow-down"></i>
+                            <span id="cost-change">1.2%</span>
+                        </div>
+                    </div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-title">Total Payroll Cost</h3>
+                        <div class="kpi-value" id="total-cost">$2,456,789</div>
+                    </div>
+                </div>
+
+                <div class="kpi-card purple">
+                    <div class="kpi-header">
+                        <div class="kpi-icon purple">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="kpi-trend trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span id="accuracy-change">0.1%</span>
+                        </div>
+                    </div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-title">Processing Accuracy</h3>
+                        <div class="kpi-value" id="accuracy">99.8%</div>
+                    </div>
+                </div>
+
+                <div class="kpi-card orange">
+                    <div class="kpi-header">
+                        <div class="kpi-icon orange">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="kpi-trend trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span id="compliance-change">0.8%</span>
+                        </div>
+                    </div>
+                    <div class="kpi-content">
+                        <h3 class="kpi-title">Compliance Score</h3>
+                        <div class="kpi-value" id="compliance-score">98.5%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="chart-section">
+                        <div class="section-header">
+                            <h2 class="section-title">Department-wise Headcount Analysis</h2>
+                            <div>
+                                <button class="btn btn-secondary btn-sm me-2">
+                                    <i class="fas fa-filter"></i> Filter
+                                </button>
+                                <button class="btn btn-secondary btn-sm">
+                                    <i class="fas fa-download"></i> Export
+                                </button>
+                            </div>
+                        </div>
+                        <canvas id="headcountChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="chart-section">
+                        <div class="section-header">
+                            <h2 class="section-title">Payroll Cost Distribution</h2>
+                        </div>
+                        <canvas id="costChart" width="300" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Table -->
+            <div class="data-table-container">
+                <div class="table-header">
+                    <h3 class="table-title">Recent Payroll Activities</h3>
+                    <button class="btn btn-secondary btn-sm">
+                        <i class="fas fa-eye"></i> View All
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Employee Count</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activity-table-body">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Other tabs will be hidden by default -->
+        <div id="headcount-tab" class="tab-content hidden">
+            <div class="chart-section">
+                <h2 class="section-title">Detailed Headcount Analysis</h2>
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="reports-tab" class="tab-content hidden">
+            <div class="chart-section">
+                <h2 class="section-title">Post Payroll Reports</h2>
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="reconciliation-tab" class="tab-content hidden">
+            <div class="chart-section">
+                <h2 class="section-title">Account Reconciliation</h2>
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="variance-tab" class="tab-content hidden">
+            <div class="chart-section">
+                <h2 class="section-title">Variance Analysis</h2>
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Dashboard JavaScript Implementation
+        class PayrollDashboard {
+            constructor() {
+                this.currentTab = 'overview';
+                this.data = {};
+                this.charts = {};
+                
+                this.init();
+                this.loadData();
+                this.setupEventListeners();
+                this.startRealTimeUpdates();
+            }
+
+            init() {
+                this.updateLastSyncTime();
+                this.initializeCharts();
+            }
+
+            setupEventListeners() {
+                // Tab navigation
+                document.querySelectorAll('.nav-tab').forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        const tabName = e.target.getAttribute('data-tab');
+                        this.switchTab(tabName);
+                    });
+                });
+
+                // Period selector
+                document.getElementById('period-selector').addEventListener('change', (e) => {
+                    this.loadData(e.target.value);
+                });
+            }
+
+            switchTab(tabName) {
+                // Hide all tabs
+                document.querySelectorAll('.tab-content').forEach(tab => {
+                    tab.classList.add('hidden');
+                });
+
+                // Remove active class from all nav tabs
+                document.querySelectorAll('.nav-tab').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+
+                // Show selected tab
+                document.getElementById(`${tabName}-tab`).classList.remove('hidden');
+                document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+
+                this.currentTab = tabName;
+                
+                // Load tab-specific data if needed
+                this.loadTabData(tabName);
+            }
+
+            async loadData(period = 'current') {
+                try {
+                    // Simulate API call
+                    const response = await this.fetchDashboardData(period);
+                    this.data = response;
+                    this.updateDashboard();
+                } catch (error) {
+                    console.error('Error loading data:', error);
+                    this.showError('Failed to load dashboard data');
+                }
+            }
+
+            async fetchDashboardData(period) {
+                // Simulate API delay
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Mock data - replace with actual API call
+                return {
+                    kpis: {
+                        totalEmployees: 1247,
+                        employeeChange: 2.3,
+                        totalCost: 2456789,
+                        costChange: -1.2,
+                        accuracy: 99.8,
+                        accuracyChange: 0.1,
+                        complianceScore: 98.5,
+                        complianceChange: 0.8
+                    },
+                    headcount: {
+                        departments: [
+                            { name: 'Engineering', actual: 285, budget: 290 },
+                            { name: 'Sales', actual: 156, budget: 145 },
+                            { name: 'Marketing', actual: 78, budget: 80 },
+                            { name: 'Operations', actual: 234, budget: 240 },
+                            { name: 'HR', actual: 45, budget: 42 },
+                            { name: 'Finance', actual: 67, budget: 65 }
+                        ]
+                    },
+                    activities: [
+                        { activity: 'Payroll Processing', employees: 1247, amount: 2456789, date: '2025-02-28', status: 'completed' },
+                        { activity: 'Tax Filing', employees: 1247, amount: 245678, date: '2025-02-28', status: 'completed' },
+                        { activity: 'Benefits Processing', employees: 1089, amount: 156789, date: '2025-02-27', status: 'processing' },
+                        { activity: 'Compliance Check', employees: 1247, amount: 0, date: '2025-02-27', status: 'completed' }
+                    ]
+                };
+            }
+
+            updateDashboard() {
+                this.updateKPICards();
+                this.updateCharts();
+                this.updateActivityTable();
+            }
+
+            updateKPICards() {
+                const kpis = this.data.kpis;
+                
+                document.getElementById('total-employees').textContent = kpis.totalEmployees.toLocaleString();
+                document.getElementById('employee-change').textContent = `${Math.abs(kpis.employeeChange)}%`;
+                
+                document.getElementById('total-cost').textContent = `$${kpis.totalCost.toLocaleString()}`;
+                document.getElementById('cost-change').textContent = `${Math.abs(kpis.costChange)}%`;
+                
+                document.getElementById('accuracy').textContent = `${kpis.accuracy}%`;
+                document.getElementById('accuracy-change').textContent = `${kpis.accuracyChange}%`;
+                
+                document.getElementById('compliance-score').textContent = `${kpis.complianceScore}%`;
+                document.getElementById('compliance-change').textContent = `${kpis.complianceChange}%`;
+            }
+
+            initializeCharts() {
+                // Headcount Chart
+                const headcountCtx = document.getElementById('headcountChart');
+                if (headcountCtx) {
+                    this.charts.headcount = new Chart(headcountCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: [],
+                            datasets: [{
+                                label: 'Actual',
+                                data: [],
+                                backgroundColor: 'rgba(37, 99, 235, 0.8)',
+                                borderColor: 'rgba(37, 99, 235, 1)',
+                                borderWidth: 1
+                            }, {
+                                label: 'Budget',
+                                data: [],
+                                backgroundColor: 'rgba(239, 68, 68, 0.8)',
+                                borderColor: 'rgba(239, 68, 68, 1)',
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                title: {
+                                    display: false
+                                },
+                                legend: {
+                                    position: 'top'
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // Cost Distribution Chart
+                const costCtx = document.getElementById('costChart');
+                if (costCtx) {
+                    this.charts.cost = new Chart(costCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Base Salaries', 'Benefits', 'Overtime', 'Taxes', 'Other'],
+                            datasets: [{
+                                data: [72.7, 13.9, 6.7, 5.0, 1.6],
+                                backgroundColor: [
+                                    '#3B82F6',
+                                    '#10B981',
+                                    '#F59E0B',
+                                    '#EF4444',
+                                    '#8B5CF6'
+                                ],
+                                borderWidth: 2,
+                                borderColor: '#ffffff'
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    position: 'bottom'
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+
+            updateCharts() {
+                // Update headcount chart
+                if (this.charts.headcount && this.data.headcount) {
+                    const departments = this.data.headcount.departments;
+                    
+                    this.charts.headcount.data.labels = departments.map(d => d.name);
+                    this.charts.headcount.data.datasets[0].data = departments.map(d => d.actual);
+                    this.charts.headcount.data.datasets[1].data = departments.map(d => d.budget);
+                    this.charts.headcount.update();
+                }
+            }
+
+            updateActivityTable() {
+                const tbody = document.getElementById('activity-table-body');
+                if (tbody && this.data.activities) {
+                    tbody.innerHTML = '';
+                    
+                    this.data.activities.forEach(activity => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${activity.activity}</td>
+                            <td>${activity.employees.toLocaleString()}</td>
+                            <td>$${activity.amount.toLocaleString()}</td>
+                            <td>${new Date(activity.date).toLocaleDateString()}</td>
+                            <td>
+                                <span class="status-badge status-${activity.status === 'completed' ? 'success' : activity.status === 'processing' ? 'warning' : 'error'}">
+                                    ${activity.status.charAt(0).toUpperCase() + activity.status.slice(1)}
+                                </span>
+                            </td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                }
+            }
+
+            updateLastSyncTime() {
+                const now = new Date();
+                document.getElementById('last-sync-time').textContent = now.toLocaleTimeString();
+            }
+
+            loadTabData(tabName) {
+                // Load specific data for each tab
+                switch (tabName) {
+                    case 'headcount':
+                        this.loadHeadcountData();
+                        break;
+                    case 'reports':
+                        this.loadReportsData();
+                        break;
+                    case 'reconciliation':
+                        this.loadReconciliationData();
+                        break;
+                    case 'variance':
+                        this.loadVarianceData();
+                        break;
+                }
+            }
+
+            loadHeadcountData() {
+                // Simulate loading headcount data
+                setTimeout(() => {
+                    const spinner = document.querySelector('#headcount-tab .loading-spinner');
+                    if (spinner) {
+                        spinner.innerHTML = '<p>Headcount analysis loaded successfully!</p>';
+                    }
+                }, 1000);
+            }
+
+            loadReportsData() {
+                // Simulate loading reports data
+                setTimeout(() => {
+                    const spinner = document.querySelector('#reports-tab .loading-spinner');
+                    if (spinner) {
+                        spinner.innerHTML = '<p>Reports data loaded successfully!</p>';
+                    }
+                }, 1000);
+            }
+
+            loadReconciliationData() {
+                // Simulate loading reconciliation data
+                setTimeout(() => {
+                    const spinner = document.querySelector('#reconciliation-tab .loading-spinner');
+                    if (spinner) {
+                        spinner.innerHTML = '<p>Reconciliation data loaded successfully!</p>';
+                    }
+                }, 1000);
+            }
+
+            loadVarianceData() {
+                // Simulate loading variance data
+                setTimeout(() => {
+                    const spinner = document.querySelector('#variance-tab .loading-spinner');
+                    if (spinner) {
+                        spinner.innerHTML = '<p>Variance analysis loaded successfully!</p>';
+                    }
+                }, 1000);
+            }
+
+            startRealTimeUpdates() {
+                // Update sync time every 30 seconds
+                setInterval(() => {
+                    this.updateLastSyncTime();
+                }, 30000);
+
+                // Refresh data every 5 minutes
+                setInterval(() => {
+                    this.loadData();
+                }, 300000);
+            }
+
+            showError(message) {
+                console.error(message);
+                // You can implement a toast notification here
+            }
+        }
+
+        // Utility functions
+        function exportDashboard() {
+            console.log('Exporting dashboard...');
+            // Implement export functionality
+            alert('Dashboard export functionality would be implemented here');
+        }
+
+        // Initialize dashboard when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            window.dashboard = new PayrollDashboard();
+        });
+    </script>
+
+<script src="https://alcdn.msauth.net/browser/2.23.0/js/msal-browser.min.js"></script>
+<script>
+  // 1. MSAL config
+  const msalConfig = {
+    auth: {
+      clientId: "6ed6bc9e-3dff-4be8-bc95-179c5ffb1f84",        // from Azure app registration
+      authority: "https://login.microsoftonline.com/8946df6d-8a4f-4a3c-895b-26edfda03f72",
+      redirectUri: window.location.href
+    }
+  };
+  const loginRequest = { scopes: ["Files.Read.All"] };
+
+  const msalInstance = new msal.PublicClientApplication(msalConfig);
+
+  // 2. Sign in and get token
+  async function getToken() {
+    let account = msalInstance.getAllAccounts()[0];
+    if (!account) {
+      const loginResponse = await msalInstance.loginPopup(loginRequest);
+      account = loginResponse.account;
+    }
+    const tokenResponse = await msalInstance.acquireTokenSilent({ ...loginRequest, account });
+    return tokenResponse.accessToken;
+  }
+
+  // 3. Fetch Excel data from Graph API
+  async function fetchExcelData() {
+    const token = await getToken();
+    const fileId = "7BAD98B3E0-987B-4669-8E8F-13E7EE93277E";    // from Graph Explorer or OneDrive URL
+    // Change sheet name and range as needed
+    const range = "Dashboard!A1:F50";
+    const url = `https://graph.microsoft.com/v1.0/me/drive/items/${fileId}/workbook/worksheets/${encodeURIComponent("Dashboard")}/range(address='${range}')`;
+    
+    const response = await fetch(url, {
+      headers: { "Authorization": `Bearer ${token}` }
+    });
+    const json = await response.json();
+    if (json.values) updateDashboard(json.values);
+  }
+
+  // 4. Update your dashboard elements
+  function updateDashboard(values) {
+    // Example mappings (Row 2 = index 1 in values)
+    document.getElementById("total-employees").textContent = values[1][0];
+    document.getElementById("total-cost").textContent = values[1][1];
+    document.getElementById("accuracy").textContent = values[1][2] + "%";
+    // Update other elements similarly...
+  }
+
+  // 5. Auto-refresh every minute
+  fetchExcelData();
+  setInterval(fetchExcelData, 60000);
+</script>
+</body>
+</html>
